@@ -29,9 +29,10 @@ congelado — contrastado con OP-1.2 §5 (`nachocausal/docs/plan_operativo_15_ju
   relaciones cronológicas y muestras i.i.d. de dos espaciotiempos **coinciden en ley si y
   solo si los espaciotiempos son suavemente isométricos**; formaliza probabilísticamente el
   paradigma "order + number = geometry" y confirma una versión débil de la conjetura de
-  Bombelli / Hauptvermutung. Publicación en revista declarada por el PI como Class. Quant.
-  Grav. 43 045015 (2026) `[UNVERIFIED en sesión — la página de arXiv no la lista;
-  re-verificar en la auditoría de prioridad M0]`. **Delimitación:** es reconstrucción
+  Bombelli / Hauptvermutung. Publicación en revista **verificada en sesión** (2026-07-30,
+  portada del PDF aportado por el PI, open access): *Class. Quantum Grav.* **43** 045015
+  (2026); copia en `~/nachocausal/biblioteca/Braun_2026_CQG_43_045015_spacetime_reconstruction_order_number.pdf`.
+  **Delimitación:** es reconstrucción
   continua a partir de muestras (igualdad en ley ⟺ isometría), **no** identificación
   paramétrica finita de `(M, posición)` con tasas en una familia Schwarzschild.
 - **El hueco (verificación del PI, 2026-07-30; consistente con la nota interna

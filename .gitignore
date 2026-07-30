@@ -10,3 +10,7 @@ venv/
 
 # Local-only reference material
 biblioteca/
+
+# Literature lives in ~/nachocausal/biblioteca/, never in this repo (CLAUDE.md)
+*.pdf
+*Zone.Identifier*

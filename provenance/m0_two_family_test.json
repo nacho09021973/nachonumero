@@ -1,0 +1,61 @@
+{
+  "backend": "Agg",
+  "channel": "order+number",
+  "deterministic": true,
+  "dirty": true,
+  "figures": [
+    {
+      "path": "figures/m0_two_family_test.png",
+      "series": "figures/m0_two_family_test_series.csv",
+      "series_sha256": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
+      "sha256": "c2b844512c9705355c81eef5a6ba740ef5476b559cddb9821870fb7c1fc83898"
+    }
+  ],
+  "git_commit": "6525d47412a6d5a75e3f5afb8b8342a6f0ed3ef9",
+  "interpreter": "/usr/bin/python3.12",
+  "matplotlib": "3.10.8",
+  "milestone": "M0",
+  "numpy": "1.26.4",
+  "params": {
+    "EF_R": [
+      1.5,
+      2.5
+    ],
+    "EF_V": [
+      0.0,
+      2.0
+    ],
+    "GRID": 800,
+    "KR_T": [
+      -0.5,
+      0.5
+    ],
+    "KR_X": [
+      1.2,
+      2.2
+    ],
+    "M_A": 1.0,
+    "M_B": 1.5,
+    "RHO": 10.0
+  },
+  "python": "3.12.3",
+  "results": {
+    "I_box": 0.1345338049259943,
+    "lam_ef": [
+      20.0,
+      20.0
+    ],
+    "lam_kr": [
+      21.525408788159087,
+      48.43216977335794
+    ],
+    "tv_lower_ef": 0.0,
+    "tv_lower_kr": 0.9321649393198709,
+    "vol_ef": 2.0
+  },
+  "rho_status": "KNOWN_FIXED_CONSTANT",
+  "rng_spec": null,
+  "seed_band": null,
+  "terminal_token": null,
+  "utc": "2026-07-30T11:45:51.816973+00:00"
+}

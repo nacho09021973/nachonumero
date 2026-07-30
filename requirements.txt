@@ -1,0 +1,4 @@
+# Pinned per acta 001 E7.v — hard-fail asserted by every committed script.
+# The venv lives at ./venv (git-ignored); env/pip-freeze.lock is its frozen state.
+numpy==1.26.4
+matplotlib==3.10.8

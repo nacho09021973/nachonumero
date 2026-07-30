@@ -1,0 +1,11 @@
+{
+  "figures/m0_two_family_test.png": {
+    "dirty_at_generation": true,
+    "generator": "scripts/m0_two_family_test.py",
+    "git_commit_at_generation": "6525d47412a6d5a75e3f5afb8b8342a6f0ed3ef9",
+    "label": "ILLUSTRATION_NOT_EVIDENCE",
+    "series": "figures/m0_two_family_test_series.csv",
+    "sha256_csv": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
+    "sha256_png": "c2b844512c9705355c81eef5a6ba740ef5476b559cddb9821870fb7c1fc83898"
+  }
+}
