@@ -9,9 +9,9 @@
     "sha256_png": "16528f8a265c64e236f22e4f0b5248117cde78085626a536844d3ebdb0b0418c"
   },
   "figures/m0_two_family_test.png": {
-    "dirty_at_generation": true,
+    "dirty_at_generation": false,
     "generator": "scripts/m0_two_family_test.py",
-    "git_commit_at_generation": "5c42f0088d2bce0113e72f810067970123c30c42",
+    "git_commit_at_generation": "06eb07c56a5b9bf59f14fc8d9b1b6b46d734bdf3",
     "label": "ILLUSTRATION_NOT_EVIDENCE",
     "series": "figures/m0_two_family_test_series.csv",
     "sha256_csv": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
