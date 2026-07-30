@@ -1,8 +1,25 @@
-# M0 — dossier de trabajo (BORRADOR para el acta M0)
+# M0 — dossier de trabajo (BORRADOR para la segunda sesión M0)
 
 > **ESTADO: BORRADOR.** Materiales para el acta M0 (comité, sesión propia, según
 > `docs/contrato_fundacional.md` §3/§6). Nada de lo aquí enunciado es un claim del repo hasta
 > esa acta; los lemas requieren verificador independiente del autor (acta 001, falsificador).
+>
+> **Actualización 2026-07-30 — primera sesión M0 corrida y bloqueada.**
+> `docs/comite/comite_decision_002_m0-family-and-north-adjudication.md` adjudicó este dossier
+> y devolvió `RECOMMEND_REVISE_AND_RECONVENE` (custodio: `BLOCK`) — **no** se congeló ningún
+> terminal. Motivos concretos: (1) bug de procedencia colgante en el commit sellado del
+> artefacto M0 (corregido, ver `provenance/m0_two_family_test.json` regenerado); (2) hueco de
+> herencia mayor que el de Remark A3 — el paquete `OP-1.1–1.3` (3+1D, adoptado por comité,
+> auditado) nunca se citó (corregido, `docs/herencia_nachocausal.md` §2b); (3) tres objetos
+> distintos llamados "caja de Kruskal fija" en la sesión — el comprometido `(T,X)` NO es
+> convexo causalmente; el `(U,V)` recién definido SÍ lo es, y da un `TV` distinto (test del
+> falsificador ejecutado, ver §4 abajo); (4) contradicción sin resolver dentro del propio
+> `nachocausal` sellado (`manuscript:1178` vs `op12 §5`) — registrada, no arbitrada; (5) el
+> norte llevaba lenguaje de novedad absoluta sin marcador de re-auditoría (corregido,
+> `docs/norte_borrador.md`); (6) el charter no tiene terminal de congelamiento parcial — no se
+> puede congelar "solo la parte probada" sin enmendar el contrato en la misma sesión que lo
+> motiva. Este fichero recoge las correcciones documentales ya aplicadas; la **decisión de
+> familia sigue sin tomarse** y se reserva a una segunda sesión M0 independiente.
 
 ## 1. Formalización del canal (enunciado exacto propuesto)
 
@@ -66,6 +83,68 @@ factorización 16M²; (ii) nombrar la carta EF exacta (v de EF-ingoing vs t* —
 (iii) emparejamiento explícito de H1 (parche fijo, dos masas); (iv) auditoría de prioridad:
 Remark A3, Teorema 3.9 y **Braun arXiv:2507.01907** (¿produce ya la versión finita con
 tasa?, ver `docs/norte_borrador.md`); (v) adjudicación del norte (`docs/norte_borrador.md`).
+
+### 4b. Resultado 3+1D preexistente (hallazgo acta 002) — no decide la familia por sí solo
+
+`nachocausal/research_program/synthesis/op12_tv_zero_3p1.md` §3/§5 ya prueba, en 3+1D, sobre
+una caja nula de Kruskal adimensional × S² completa **co-escalada con la masa**: leyes
+fixed-n idénticas para todo n (§3) y `TV(order+number)=0 ⟺ M=M'` exacto (§5,
+`N~Poisson(ρM⁴μ₁)`). Ver `docs/herencia_nachocausal.md` §2b para la cita completa, su cadena
+de gobernanza, y la contradicción sin resolver con `manuscript:1178`. Diagnóstico de la
+sesión (matemático + físico, acta 002, independientes): esta construcción **es** la
+Proposición 3.3 (1+1D) "disfrazada" en 3+1D — la propia anotación de Prop 3.3 en
+`manuscript_limits_draft.md:515` ya lo dice ("the construction is Theorem 3.1 in disguise").
+En esta familia el orden causal no aporta nada (leyes idénticas para todo n); toda la
+separación de H1 la porta `N` en solitario. **No decide qué familia se congela para H1**:
+solo añade una tercera opción probada, cualitativamente idéntica en carácter a la caja de
+Kruskal 1+1D ya comprometida — el problema de cuál (si alguna) es *la* familia sigue abierto.
+
+### 4c. Desambiguación "caja de Kruskal": tres objetos, un test (acta 002, ejecutado)
+
+El propio dossier llamaba "caja de Kruskal fija" a tres objetos distintos. Test mínimo del
+falsificador ejecutado esta sesión (`scripts/m0_kruskal_uv_disambiguation.py`, determinista,
+sin semillas; figura `figures/m0_kruskal_uv_disambiguation.png`, serie
+`figures/m0_kruskal_uv_disambiguation_series.csv`):
+
+| Objeto | Coordenadas | Convexo causalmente | `TV` (ρ=10, M=1.0 vs 1.5) |
+|---|---|---|---|
+| (i) Caja **comprometida** en `scripts/m0_two_family_test.py` | `(T,X)` fijo, numérico | **NO** (cara `X=const` es tipo-tiempo) | `0.932164939320` (sellado) |
+| (ii) Órbita co-escalada de op12 §3/§5 | `(U,V)` nulo, adimensional, `φ_a=id` | Sí, pero es la Prop. 3.3/Thm 3.1 "disfrazada" — orden estéril | exacto, ver §4b |
+| (iii) Caja fija **nueva** definida esta sesión | `(U,V)` nulo, numérico fijo | **SÍ** (demostrado, argumento de monotonía en 3 líneas — dos roles independientes) | `0.940214600757` |
+
+Diferencia `|TV_i − TV_iii| = 0.008049661437` — dos regiones genuinamente distintas.
+Finitud verificada explícitamente cerca de `U→0` y `V→0` (el lugar de bifurcación/horizonte):
+`e^{-w}/w → 0.367879` (= `1/e`, finito) en ambos límites, en la cuadrícula completa y en
+cheques puntuales. **Ningún objeto de esta tabla está todavía adjudicado como la familia de
+H1/H3** — el test da un número a la ambigüedad de carta, no la resuelve.
+
+### 4d. F_B — familia candidata para H2/posición, propuesta pero NO definida por acta
+
+Dos roles de la sesión M0 (matemático, físico) propusieron **independientemente** una familia
+nueva no co-escalada — un "diamante causal 3+1D de esquinas fijas en datos dimensionales, con
+simetría esférica completa" — como el objeto genuino para H2 y para el parámetro de posición
+del norte. El falsificador de la propia acta 002 objetó: definir una familia nueva **en la
+misma sesión** que adjudica el acta repite el patrón que el falsificador del acta 001 ya
+condenó una vez (inventar y congelar sin revisión ciega independiente). **Disposición: F_B
+queda registrada aquí como candidata nombrada, con lemas explícitamente abiertos — no se
+congela, no se le asigna estatus de familia hasta que una sesión M0 posterior la revise.**
+
+### 4e. Tabla de traducción de símbolos (para cuando se cite op11/op12 verbatim)
+
+Colisiones confirmadas (acta 002, lógico + falsificador) entre el charter congelado y la
+maquinaria heredada de `op11`/`op12`. Ninguna cita textual de esos ficheros debe entrar en
+prosa de `nachonumero` sin pasar por esta tabla:
+
+| Símbolo | En el charter (`contrato_fundacional.md`) | En `op11`/`op12` | Resolución propuesta (no decidida) |
+|---|---|---|---|
+| `λ` | Media de Poisson, `λ = ρ·Vol_g(D)` | Vector de forma de parche `(v0,v1,u_out,u_in,ε_s)` | Renombrar el vector de forma `σ_shape` o `Λ_shape`; `λ` queda reservado a la media |
+| `D` | Parche | Mapa de dualidad BH/WH (`D²=id`) | Renombrar el mapa de dualidad `𝔡` o `Dual` |
+| `M` | Masa (uso único de esa letra) | `(M,g)` = variedad completa en Thm 3.2 | Introducir letra nueva para la variedad (p. ej. `𝓜`) al re-derivar H3 |
+
+Adicionalmente: `prec` en `op11:79-86` es causalidad **ambiente** (no intrínseca al parche) —
+el charter y este dossier nunca declaran cuál usan; debe fijarse explícitamente antes de citar
+Lemma 2.1/§2 de op12, o se corre el riesgo de mezclar dos experimentos distintos
+(`FAILED_DATA_CONTRACT` en la terminología de op11).
 
 ## 5. Qué congela el acta M0 (lista cerrada)
 

@@ -5,7 +5,7 @@ PY := ./venv/bin/python
 COMITE_CHECK := /home/ignac/nachocausal/.claude/skills/comite/check_comite_brief.py
 SCRATCH := $(shell mktemp -d)
 
-.PHONY: verify-freeze verify-comite verify-figures audit test env-manifest
+.PHONY: verify-freeze verify-comite verify-figures verify-provenance verify-herencia audit test env-manifest
 
 verify-freeze:
 	@sha256sum -c docs/freeze_manifest.sha256
@@ -20,13 +20,21 @@ verify-comite:
 verify-figures:
 	@if [ ! -s figures/MANIFEST.json ]; then \
 		echo "verify-figures: empty MANIFEST — nothing to verify"; exit 0; fi
-	@M0_OUT_DIR=$(SCRATCH) M0_VERIFY=1 $(PY) scripts/m0_two_family_test.py >/dev/null
-	@for f in m0_two_family_test.png m0_two_family_test_series.csv; do \
-		a=$$(sha256sum figures/$$f | cut -d' ' -f1); \
-		b=$$(sha256sum $(SCRATCH)/$$f | cut -d' ' -f1); \
-		if [ "$$a" = "$$b" ]; then echo "OK  $$f  $$a"; \
-		else echo "FAIL $$f committed=$$a regenerated=$$b"; exit 1; fi; \
+	@for s in m0_two_family_test m0_kruskal_uv_disambiguation; do \
+		M0_OUT_DIR=$(SCRATCH) M0_VERIFY=1 $(PY) scripts/$$s.py >/dev/null; \
+		for f in $$s.png $${s}_series.csv; do \
+			a=$$(sha256sum figures/$$f | cut -d' ' -f1); \
+			b=$$(sha256sum $(SCRATCH)/$$f | cut -d' ' -f1); \
+			if [ "$$a" = "$$b" ]; then echo "OK  $$f  $$a"; \
+			else echo "FAIL $$f committed=$$a regenerated=$$b"; exit 1; fi; \
+		done; \
 	done
+
+verify-provenance:
+	@python3 scripts/verify_provenance.py
+
+verify-herencia:
+	@python3 scripts/verify_herencia.py
 
 audit:
 	@bad=$$(git ls-files | git check-ignore --no-index --stdin 2>/dev/null); \
@@ -34,6 +42,8 @@ audit:
 	@$(MAKE) --no-print-directory verify-freeze
 	@$(MAKE) --no-print-directory verify-comite
 	@$(MAKE) --no-print-directory verify-figures
+	@$(MAKE) --no-print-directory verify-provenance
+	@$(MAKE) --no-print-directory verify-herencia
 	@echo "audit: OK"
 
 env-manifest:

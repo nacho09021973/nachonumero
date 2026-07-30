@@ -1,0 +1,58 @@
+{
+  "backend": "Agg",
+  "channel": "order+number",
+  "deterministic": true,
+  "dirty": true,
+  "figures": [
+    {
+      "path": "figures/m0_kruskal_uv_disambiguation.png",
+      "series": "figures/m0_kruskal_uv_disambiguation_series.csv",
+      "series_sha256": "f4b3cba2f020d0944c9fc37f2d84b6d5d1e3665088318a33d32adaf1b0b3e814",
+      "sha256": "527e8d9316e5d8e443b788526b702031a37e4207105d2be8cb2edb7fac9aab0f"
+    }
+  ],
+  "git_commit": "fbdf08f1776d8b34180f9204cf50fa287ebedee6",
+  "interpreter": "/usr/bin/python3.12",
+  "matplotlib": "3.10.8",
+  "milestone": "M0",
+  "numpy": "1.26.4",
+  "params": {
+    "GRID": 800,
+    "M_A": 1.0,
+    "M_B": 1.5,
+    "RHO": 10.0,
+    "TX_T": [
+      -0.5,
+      0.5
+    ],
+    "TX_X": [
+      1.2,
+      2.2
+    ],
+    "UV_U": [
+      -1.0,
+      -0.05
+    ],
+    "UV_V": [
+      0.05,
+      1.0
+    ]
+  },
+  "purpose": "falsifier minimal falsification test, acta 002 SS5/SS9: disambiguate 'fixed Kruskal box' across three non-identical objects",
+  "python": "3.12.3",
+  "results": {
+    "all_finite": true,
+    "diff": 0.008049661437224187,
+    "finite_near_U0": 0.36787917050109986,
+    "finite_near_V0": 0.36787917050109986,
+    "i_box_tx": 0.13453380492599462,
+    "i_box_uv": 0.2816993807655059,
+    "tv_lower_tx": 0.9321649393198712,
+    "tv_lower_uv": 0.9402146007570954
+  },
+  "rho_status": "KNOWN_FIXED_CONSTANT",
+  "rng_spec": null,
+  "seed_band": null,
+  "terminal_token": null,
+  "utc": "2026-07-30T15:28:32.507870+00:00"
+}
