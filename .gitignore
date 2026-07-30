@@ -1,0 +1,12 @@
+# Generated raw ensembles and exploration outputs (never committed)
+dev_ensemble_raw/
+dev/*_raw/
+*.pyc
+__pycache__/
+.venv/
+venv/
+*.npz
+*.h5
+
+# Local-only reference material
+biblioteca/
