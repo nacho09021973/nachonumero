@@ -35,6 +35,12 @@ Este repositorio existe bajo la cláusula explícita de no-adjudicación del cie
 - `manuscript_limits_draft.md` §7.3 (tabla "Open"): "Order+number with known ρ:
   separation of absolute mass — Open as **new program** — OP-1.2 §5: Poisson
   means differ when M differs; not developed here (Fase 3 B1)".
+- **Remark A3** (`research_program/models/first_witness_pair_candidates.md:107-112`,
+  eco en `manuscript_limits_draft.md:438-442`): la afinidad de Bhattacharyya
+  `exp(−(√λ−√λ′)²/2)` para la pareja de Poisson y la precisión `~1/√n` — el
+  **núcleo cuantitativo de H1 ya estaba enunciado en nachocausal**. Añadida por
+  enmienda E8 del acta 001: M1 se reporta sin lenguaje de descubrimiento y su
+  auditoría de prioridad apunta aquí.
 - `manuscript_limits_draft.md` notación (§ tabla, línea ~271):
   `P^{order+number}_{g,ρ}` = ley conjunta de orden y N cuando ρ es parte del
   modelo.

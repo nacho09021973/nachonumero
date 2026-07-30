@@ -35,12 +35,16 @@ abandoned order-only horizon-reconstruction north (`nachocausal`
 
 ## Status
 
-`DRAFT — nothing frozen, no seeds burned, no validation data seen.`
+`CHARTER FROZEN (acta 001, 2026-07-30) — no seeds burned, no validation data seen.`
 
-The founding contract (`docs/contrato_fundacional_borrador.md`) is a draft and
-requires committee adjudication (/comite) before freezing.
+The founding contract (`docs/contrato_fundacional.md`) was adjudicated by
+committee (`docs/comite/comite_decision_001_contrato-fundacional-freeze-adjudication.md`,
+`RECOMMEND_PROCEED_WITH_CAVEATS`, amendments E1–E10 incorporated) and frozen as
+a **procedural charter**: the geometry family, patch rule, and exact theorem
+statements freeze at a dedicated M0 acta, not before.
 
 ## Layout
 
-- `docs/` — founding contract draft, inheritance ledger from nachocausal.
+- `docs/` — frozen founding contract, inheritance ledger, `docs/comite/` actas.
+- `figures/`, `provenance/` — rule-6 committed figures and run sidecars.
 - `dev/` — exploration sandbox (same separation discipline as nachocausal).
