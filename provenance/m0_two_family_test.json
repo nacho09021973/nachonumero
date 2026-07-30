@@ -2,16 +2,18 @@
   "backend": "Agg",
   "channel": "order+number",
   "deterministic": true,
-  "dirty": false,
+  "env_lock_sha256": "717e387a8ddb1804176f2730d72e48120ebe013fd6a1e3e8e4b4ca81c994bca2",
   "figures": [
     {
       "path": "figures/m0_two_family_test.png",
       "series": "figures/m0_two_family_test_series.csv",
-      "series_sha256": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
-      "sha256": "b916f328777e5524d9a16bd0af7f28ee39567735526515387cbf3ddb39d04cfe"
+      "series_sha256": "19aa3391ef0f85857a6e905bc20264e92d4fc7051580defc3465a7d2c2318f5c",
+      "sha256": "ce6f4d5da1f075c81bfb8f435c043c603a5c89b08cda38c9ccff050bf4273b2f"
     }
   ],
-  "git_commit": "06eb07c56a5b9bf59f14fc8d9b1b6b46d734bdf3",
+  "freetype": "2.6.1",
+  "generator_sha256": "d8095f7bc207ea08a44c1a347eec6b229cf399a21775322ac3ee9da39a7bf798",
+  "git_commit": "e0dfbbe1ef8266244e710f318092006da76c653b",
   "interpreter": "/usr/bin/python3.12",
   "matplotlib": "3.10.8",
   "milestone": "M0",
@@ -25,7 +27,8 @@
       0.0,
       2.0
     ],
-    "GRID": 800,
+    "GRID": 1600,
+    "GRID_COARSE": 800,
     "KR_T": [
       -0.5,
       0.5
@@ -36,26 +39,44 @@
     ],
     "M_A": 1.0,
     "M_B": 1.5,
+    "QUADRATURE_DELTA_MAX": 1e-08,
     "RHO": 10.0
   },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
   "python": "3.12.3",
   "results": {
-    "I_box": 0.1345338049259943,
+    "I_box_coarse": 0.1345338049259943,
+    "I_box_fine": 0.13453381289236954,
+    "bhattacharyya_tv_lower_ef": 0.0,
+    "bhattacharyya_tv_lower_kr": 0.932164950127861,
     "lam_ef": [
       20.0,
       20.0
     ],
     "lam_kr": [
-      21.525408788159087,
-      48.43216977335794
+      21.525410062779127,
+      48.43217264125303
     ],
-    "tv_lower_ef": 0.0,
-    "tv_lower_kr": 0.9321649393198709,
+    "poisson_tv_exact_ef": 0.0,
+    "poisson_tv_exact_kr": 0.9798916734687133,
+    "quadrature_grid_delta": 7.966375253909419e-09,
     "vol_ef": 2.0
   },
   "rho_status": "KNOWN_FIXED_CONSTANT",
   "rng_spec": null,
   "seed_band": null,
+  "source_dirty": false,
+  "source_dirty_paths": [],
   "terminal_token": null,
-  "utc": "2026-07-30T15:52:13.569979+00:00"
+  "uname": {
+    "machine": "x86_64",
+    "node": "IGNACIO",
+    "processor": "x86_64",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "system": "Linux",
+    "version": "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025"
+  },
+  "utc": "2026-07-30T17:16:48.794749+00:00",
+  "utc_end": "2026-07-30T17:16:48.794749+00:00",
+  "utc_start": "2026-07-30T17:16:42.244821+00:00"
 }

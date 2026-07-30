@@ -2,24 +2,28 @@
   "backend": "Agg",
   "channel": "order+number",
   "deterministic": true,
-  "dirty": true,
+  "env_lock_sha256": "717e387a8ddb1804176f2730d72e48120ebe013fd6a1e3e8e4b4ca81c994bca2",
   "figures": [
     {
       "path": "figures/m0_kruskal_uv_disambiguation.png",
       "series": "figures/m0_kruskal_uv_disambiguation_series.csv",
-      "series_sha256": "1a8299633c38160fbd99fa3fddc757f9cea839282e0ae4bcc0a584db4c8ad455",
-      "sha256": "16528f8a265c64e236f22e4f0b5248117cde78085626a536844d3ebdb0b0418c"
+      "series_sha256": "b7abd9c42d6d40ac0b3b42f3c171b3830853b272ad4d77e3f9a4fc50d72da65d",
+      "sha256": "5ed85d15ef5269ed56596ae7137e56f1c63d607e753718db3fd621c80f34ece3"
     }
   ],
-  "git_commit": "96fedff332f11bfac05e5c86d806e764657d269c",
+  "freetype": "2.6.1",
+  "generator_sha256": "298773ec4910330efc6e3def397b7f1e6055b94d7c4e7758d0b6b034ede5e926",
+  "git_commit": "e0dfbbe1ef8266244e710f318092006da76c653b",
   "interpreter": "/usr/bin/python3.12",
   "matplotlib": "3.10.8",
   "milestone": "M0",
   "numpy": "1.26.4",
   "params": {
-    "GRID": 800,
+    "GRID": 1600,
+    "GRID_COARSE": 800,
     "M_A": 1.0,
     "M_B": 1.5,
+    "QUADRATURE_DELTA_MAX": 1e-08,
     "RHO": 10.0,
     "TX_T": [
       -0.5,
@@ -38,21 +42,40 @@
       1.0
     ]
   },
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.39",
   "purpose": "falsifier minimal falsification test, acta 002 SS5/SS9: disambiguate 'fixed Kruskal box' across three non-identical objects",
   "python": "3.12.3",
   "results": {
     "all_finite": true,
-    "diff": 0.008049661437224187,
+    "bhattacharyya_tv_lower_tx": 0.9321649501278623,
+    "bhattacharyya_tv_lower_uv": 0.9402146043162674,
     "finite_near_U0": 0.36787917050109986,
     "finite_near_V0": 0.36787917050109986,
-    "i_box_tx": 0.13453380492599462,
-    "i_box_uv": 0.2816993807655059,
-    "tv_lower_tx": 0.9321649393198712,
-    "tv_lower_uv": 0.9402146007570954
+    "i_box_tx_coarse": 0.13453380492599462,
+    "i_box_tx_fine": 0.1345338128923705,
+    "i_box_uv_coarse": 0.2816993807655059,
+    "i_box_uv_fine": 0.2816993867187523,
+    "poisson_tv_exact_diff": 0.0027930112941110252,
+    "poisson_tv_exact_tx": 0.9798916734687143,
+    "poisson_tv_exact_uv": 0.9826846847628253,
+    "tx_quadrature_grid_delta": 7.966375892287658e-09,
+    "uv_quadrature_grid_delta": 5.953246395851153e-09
   },
   "rho_status": "KNOWN_FIXED_CONSTANT",
   "rng_spec": null,
   "seed_band": null,
+  "source_dirty": false,
+  "source_dirty_paths": [],
   "terminal_token": null,
-  "utc": "2026-07-30T15:46:12.470907+00:00"
+  "uname": {
+    "machine": "x86_64",
+    "node": "IGNACIO",
+    "processor": "x86_64",
+    "release": "6.6.87.2-microsoft-standard-WSL2",
+    "system": "Linux",
+    "version": "#1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025"
+  },
+  "utc": "2026-07-30T17:17:05.352002+00:00",
+  "utc_end": "2026-07-30T17:17:05.352002+00:00",
+  "utc_start": "2026-07-30T17:16:53.362398+00:00"
 }
