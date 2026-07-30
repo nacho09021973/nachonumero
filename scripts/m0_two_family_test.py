@@ -139,13 +139,15 @@ def main():
         ax.grid(True, alpha=0.25, linewidth=0.6)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_xlabel("N")
-        ax.set_ylabel("P(N = n)")
+        ax.set_ylabel("P(N = n)  —  marginal de cardinalidad únicamente")
+
+    tv_label = "TV(ℒ(N|M={:.1f}), ℒ(N|M={:.1f}))".format(M_A, M_B)
 
     ns, p = poisson_pmf(lam_ef_a, N_MAX_EF)
     axes[0].plot(ns, p, color=COLOR_A, lw=1.8, label=f"M = {M_A}")
     axes[0].plot(ns, p, color=COLOR_B, lw=1.8, ls=(0, (4, 3)), label=f"M = {M_B} (idéntica)")
     axes[0].set_title(f"Rectángulo EF fijo — λ = {lam_ef_a:.1f} para ambas masas\n"
-                      f"cota TV = {tv_ef:.3f}", fontsize=10)
+                      f"{tv_label} = {tv_ef:.3f}", fontsize=10)
     axes[0].legend(frameon=False, fontsize=9)
 
     ns_a, p_a = poisson_pmf(lam_kr_a, N_MAX_KR)
@@ -153,13 +155,14 @@ def main():
     axes[1].plot(ns_a, p_a, color=COLOR_A, lw=1.8, label=f"M = {M_A}  (λ = {lam_kr_a:.1f})")
     axes[1].plot(ns_b, p_b, color=COLOR_B, lw=1.8, label=f"M = {M_B}  (λ = {lam_kr_b:.1f})")
     axes[1].set_title(f"Caja de Kruskal fija — Vol ∝ 16M²\n"
-                      f"cota TV ≥ {tv_kr:.3f}", fontsize=10)
+                      f"{tv_label} ≥ {tv_kr:.3f}", fontsize=10)
     axes[1].legend(frameon=False, fontsize=9)
 
     fig.suptitle("Misma H1, dos familias, terminales opuestos — por qué la familia se congela en el acta M0",
                  fontsize=11)
     fig.text(0.5, 0.005,
              "ILLUSTRATION_NOT_EVIDENCE — cálculo determinista exacto (sin sprinkling, sin semillas); "
+             "TV mostrada es la del canal N solo, no la del poset conjunto; "
              f"canal order+number, ρ = {RHO} conocida; generador: scripts/m0_two_family_test.py",
              ha="center", fontsize=7.5, color="#666666")
     fig.tight_layout(rect=(0, 0.03, 1, 1))

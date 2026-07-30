@@ -2,16 +2,16 @@
   "backend": "Agg",
   "channel": "order+number",
   "deterministic": true,
-  "dirty": false,
+  "dirty": true,
   "figures": [
     {
       "path": "figures/m0_two_family_test.png",
       "series": "figures/m0_two_family_test_series.csv",
       "series_sha256": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
-      "sha256": "c2b844512c9705355c81eef5a6ba740ef5476b559cddb9821870fb7c1fc83898"
+      "sha256": "ec387e260374a4681d5fb4913a3d1c45778ccc4e6c639c6e5cf544e0c1f2381d"
     }
   ],
-  "git_commit": "020e7c3cf235d9ab828e254b94aeef0757b1821a",
+  "git_commit": "5f7a9063617f0864d598d18d09a365bd1e964a9e",
   "interpreter": "/usr/bin/python3.12",
   "matplotlib": "3.10.8",
   "milestone": "M0",
@@ -57,5 +57,5 @@
   "rng_spec": null,
   "seed_band": null,
   "terminal_token": null,
-  "utc": "2026-07-30T15:40:07.593707+00:00"
+  "utc": "2026-07-30T15:44:34.651109+00:00"
 }

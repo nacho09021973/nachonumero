@@ -147,45 +147,55 @@ def main():
     print(f"Quadrature-grid finiteness (all GRID^2 points): (T,X) box={tx_finite}, (U,V) box={uv_finite}")
     print(f"All finiteness checks pass: {spot_finite and tx_finite and uv_finite}")
 
+    # N_max must clear both lambdas' decay tail; peak ~ lambda, lambda_B ~ 48-51
+    # (acta-002 follow-up: the original N_max=45 truncated the M_B curves before
+    # their peak — a real, misleading figure defect, not a style choice).
+    N_MAX = 100
+
     with open(CSV, "w") as fh:
         fh.write("# m0_kruskal_uv_disambiguation_series — generator: scripts/m0_kruskal_uv_disambiguation.py\n")
-        fh.write(f"# RHO={RHO} M_A={M_A} M_B={M_B} GRID={GRID}\n")
+        fh.write(f"# RHO={RHO} M_A={M_A} M_B={M_B} GRID={GRID} N_MAX={N_MAX}\n")
         fh.write(f"# TX_box: X={TX_X} T={TX_T} I_box={i_tx:.12e} TV_lower={tv_tx:.12e} causally_convex=False\n")
         fh.write(f"# UV_box: U={UV_U} V={UV_V} I_box={i_uv:.12e} TV_lower={tv_uv:.12e} causally_convex=True\n")
         fh.write(f"# finiteness_near_V0={val_near_v0:.12e} finiteness_near_U0={val_near_u0:.12e}\n")
+        fh.write("# TV_lower reported below is TV(L(N|M=M_A), L(N|M=M_B)) -- the N-MARGINAL only.\n")
+        fh.write("# This figure never plots or bounds the joint/poset TV; order is not shown.\n")
         fh.write("box,M,lam,n,pmf\n")
-        for box, lam, m, nmax in (("TX", lam_tx_a, M_A, 45), ("TX", lam_tx_b, M_B, 45),
-                                  ("UV", lam_uv_a, M_A, 45), ("UV", lam_uv_b, M_B, 45)):
-            ns, pmf = poisson_pmf(lam, nmax)
+        for box, lam, m in (("TX", lam_tx_a, M_A), ("TX", lam_tx_b, M_B),
+                            ("UV", lam_uv_a, M_A), ("UV", lam_uv_b, M_B)):
+            ns, pmf = poisson_pmf(lam, N_MAX)
             for n, p in zip(ns, pmf):
                 fh.write(f"{box},{m},{lam:.12e},{n},{p:.12e}\n")
 
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4.4))
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.8))
     for ax in axes:
         ax.grid(True, alpha=0.25, linewidth=0.6)
         ax.spines[["top", "right"]].set_visible(False)
         ax.set_xlabel("N")
-        ax.set_ylabel("P(N = n)")
+        ax.set_ylabel("P(N = n)  —  marginal de cardinalidad únicamente")
 
-    ns_a, p_a = poisson_pmf(lam_tx_a, 45)
-    ns_b, p_b = poisson_pmf(lam_tx_b, 45)
+    tv_label = "TV(ℒ(N|M={:.1f}), ℒ(N|M={:.1f}))".format(M_A, M_B)
+
+    ns_a, p_a = poisson_pmf(lam_tx_a, N_MAX)
+    ns_b, p_b = poisson_pmf(lam_tx_b, N_MAX)
     axes[0].plot(ns_a, p_a, color=COLOR_A, lw=1.8, label=f"M = {M_A}")
     axes[0].plot(ns_b, p_b, color=COLOR_B, lw=1.8, label=f"M = {M_B}")
-    axes[0].set_title(f"(T,X) box — comprometido, NO convexo causalmente\nTV = {tv_tx:.3f}", fontsize=10)
+    axes[0].set_title(f"(T,X) box — comprometido, NO convexo causalmente\n{tv_label} = {tv_tx:.3f}", fontsize=10)
     axes[0].legend(frameon=False, fontsize=9)
 
-    ns_a, p_a = poisson_pmf(lam_uv_a, 45)
-    ns_b, p_b = poisson_pmf(lam_uv_b, 45)
+    ns_a, p_a = poisson_pmf(lam_uv_a, N_MAX)
+    ns_b, p_b = poisson_pmf(lam_uv_b, N_MAX)
     axes[1].plot(ns_a, p_a, color=COLOR_A, lw=1.8, label=f"M = {M_A}")
     axes[1].plot(ns_b, p_b, color=COLOR_B, lw=1.8, label=f"M = {M_B}")
-    axes[1].set_title(f"(U,V) box — NUEVO, SÍ convexo causalmente\nTV = {tv_uv:.3f}", fontsize=10)
+    axes[1].set_title(f"(U,V) box — NUEVO, SÍ convexo causalmente\n{tv_label} = {tv_uv:.3f}", fontsize=10)
     axes[1].legend(frameon=False, fontsize=9)
 
-    fig.suptitle("Test mínimo del falsificador: la 'caja de Kruskal' comprometida y la\n"
-                 "caja causalmente convexa son regiones distintas, con TV distinto",
+    fig.suptitle(f"La reparación de convexidad NO elimina la separación: {tv_tx:.3f} → {tv_uv:.3f}\n"
+                 "Ambos paneles muestran solo la marginal de N — ninguno exhibe señal order-only",
                  fontsize=11)
     fig.text(0.5, 0.005,
              "ILLUSTRATION_NOT_EVIDENCE — cálculo determinista exacto (sin sprinkling, sin semillas); "
+             "TV mostrada es la del canal N solo, no la del poset conjunto; "
              "generador: scripts/m0_kruskal_uv_disambiguation.py",
              ha="center", fontsize=7.5, color="#666666")
     fig.tight_layout(rect=(0, 0.03, 1, 1))

@@ -7,11 +7,11 @@
     {
       "path": "figures/m0_kruskal_uv_disambiguation.png",
       "series": "figures/m0_kruskal_uv_disambiguation_series.csv",
-      "series_sha256": "f4b3cba2f020d0944c9fc37f2d84b6d5d1e3665088318a33d32adaf1b0b3e814",
-      "sha256": "527e8d9316e5d8e443b788526b702031a37e4207105d2be8cb2edb7fac9aab0f"
+      "series_sha256": "1a8299633c38160fbd99fa3fddc757f9cea839282e0ae4bcc0a584db4c8ad455",
+      "sha256": "16528f8a265c64e236f22e4f0b5248117cde78085626a536844d3ebdb0b0418c"
     }
   ],
-  "git_commit": "020e7c3cf235d9ab828e254b94aeef0757b1821a",
+  "git_commit": "5f7a9063617f0864d598d18d09a365bd1e964a9e",
   "interpreter": "/usr/bin/python3.12",
   "matplotlib": "3.10.8",
   "milestone": "M0",
@@ -54,5 +54,5 @@
   "rng_spec": null,
   "seed_band": null,
   "terminal_token": null,
-  "utc": "2026-07-30T15:40:10.197327+00:00"
+  "utc": "2026-07-30T15:44:37.309440+00:00"
 }

@@ -118,6 +118,67 @@ Finitud verificada explícitamente cerca de `U→0` y `V→0` (el lugar de bifur
 cheques puntuales. **Ningún objeto de esta tabla está todavía adjudicado como la familia de
 H1/H3** — el test da un número a la ambigüedad de carta, no la resuelve.
 
+### 4c-bis. Lectura de robustez del test de desambiguación (revisión del PI, 2026-07-30)
+
+El PI revisó la figura de §4c y añadió una lectura que la sesión no había hecho explícita,
+y que se registra aquí porque cambia el peso metodológico del test, no solo su presentación:
+
+> **La gran separación no era un artefacto de que la primera caja no fuese causalmente
+> convexa.** Al sustituir `(T,X)` por `(U,V)` (sí convexa), la TV de la cardinalidad sigue
+> siendo enorme: `0.932 → 0.940`. La diferencia (`0.008`) carece de importancia física; lo
+> importante es que ambas construcciones producen prácticamente el mismo fenómeno.
+
+Consecuencias, tal como las planteó el PI:
+
+- **El test mínimo del falsificador queda superado, no refutado.** Corregir la convexidad
+  causal no elimina la separación — el defecto geométrico de `(T,X)` no era la causa de la
+  cota alta de TV.
+- **Tampoco aparece señal *order-only* en ninguno de los dos paneles.** Ambos muestran
+  exclusivamente `P(N=n)`; el eje y de la figura ahora lo rotula explícitamente
+  ("marginal de cardinalidad únicamente") para que esto no pueda pasar inadvertido.
+- **La masa se identifica contando elementos porque la región observada tiene distinto
+  volumen efectivo para cada `M`** — la misma lectura "la regla está fabricada con la
+  cantidad que mide" que ya dio el físico en acta 002 §4 para el objeto (ii); ahora está
+  confirmada también para el objeto (iii), recién definido y causalmente convexo.
+- **El resultado sigue dependiendo del protocolo de selección de la región y de conocer o
+  fijar `ρ`.** Esto es exactamente la disciplina que el charter ya exige (`RHO_STATUS =
+  KNOWN_FIXED_CONSTANT`, §1) y la vulnerabilidad que identificó el físico bajo
+  `ρ ↦ s^{−d}ρ` (acta 002 §4) — el PI lo reformula como propiedad general del diseño de
+  ventana observacional, no solo como contraejemplo a una fórmula.
+
+> **Conclusión del PI:** la objeción de no convexidad causal no salva ni destruye el
+> ejemplo — el efecto de cardinalidad persiste bajo la reparación correcta. Esto **sí**
+> constituye un control de robustez útil del resultado negativo (no proporciona
+> reconstrucción causal ni información puramente ordinal), y demuestra que el problema de
+> fondo es el diseño de la ventana observacional, no el defecto particular de la caja
+> `(T,X)` vieja.
+
+**Correcciones gráficas aplicadas** (ambas eran defectos reales, no de estilo — verificadas
+antes de corregir): (1) el rótulo de TV en ambas figuras (`scripts/m0_two_family_test.py` y
+`scripts/m0_kruskal_uv_disambiguation.py`) ahora lee explícitamente
+`TV(ℒ(N|M=M_A), ℒ(N|M=M_B))`, para que nadie lo confunda con la TV del poset conjunto; (2)
+el eje `N` de `m0_kruskal_uv_disambiguation.py` se amplió de 45 a 100 — con `N_MAX=45` las
+curvas de `M=1.5` (pico en `λ≈48–51`) estaban cortadas antes de su máximo, ocultando la
+forma completa de la distribución. Los números (`I_box`, `TV_lower`) no cambiaron; solo la
+presentación. Regenerado y verificado byte-consistente con `make verify-figures`.
+
+**Sobre la propuesta de reetiquetar `ILLUSTRATION_NOT_EVIDENCE` → `EXACT_DIAGNOSTIC —
+CARDINALITY CHANNEL ONLY`:** el PI propuso este cambio de etiqueta si "la convexidad y los
+volúmenes están demostrados y la TV se calculó sobre todo el soporte" — condiciones que de
+hecho se cumplen aquí (convexidad demostrada §4c; volúmenes exactos por cuadratura
+determinista; TV calculada sobre el soporte completo tras la corrección del eje). **No se
+aplica unilateralmente en esta sesión.** Razón: la regla 6.ii del charter congelado
+(`contrato_fundacional.md:106-108`) es un mandato general, sin excepciones, de que *toda*
+figura M0–M2 lleve la etiqueta `ILLUSTRATION_NOT_EVIDENCE` antes de la compuerta M3 —
+precisamente para que ninguna figura, por limpia que se vea, empiece a tratarse como
+evidencia antes de tiempo. Cambiar la etiqueta de una figura concreta es una decisión de
+gobernanza, no de presentación, y esta casa no las toma fuera de acta. Queda registrada
+como propuesta concreta para la segunda sesión M0: o bien se resuelve como enmienda puntual
+al charter (una sub-etiqueta dentro de la categoría "ilustración" para diagnósticos con
+precondiciones demostradas), o se mantiene `ILLUSTRATION_NOT_EVIDENCE` como blanket rule y
+esta lectura de robustez queda documentada en prosa (como aquí) en vez de en el rótulo de la
+figura. Cualquiera de las dos es defendible; la elección no es del chair.
+
 ### 4d. F_B — familia candidata para H2/posición, propuesta pero NO definida por acta
 
 Dos roles de la sesión M0 (matemático, físico) propusieron **independientemente** una familia
