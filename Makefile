@@ -2,7 +2,7 @@
 # committed script. Empty-set targets exit 0 (acta 001, E10 / A3 precedent).
 
 PY := ./venv/bin/python
-COMITE_CHECK := /home/ignac/nachocausal/.claude/skills/comite/check_comite_brief.py
+COMITE_CHECK := scripts/check_comite_brief.py
 SCRATCH := $(shell mktemp -d)
 
 .PHONY: verify-freeze verify-comite verify-figures verify-provenance verify-herencia audit test env-manifest
@@ -20,8 +20,10 @@ verify-comite:
 verify-figures:
 	@if [ ! -s figures/MANIFEST.json ]; then \
 		echo "verify-figures: empty MANIFEST — nothing to verify"; exit 0; fi
+	@mkdir -p $(SCRATCH)/mplconfig
 	@for s in m0_two_family_test m0_kruskal_uv_disambiguation; do \
-		M0_OUT_DIR=$(SCRATCH) M0_VERIFY=1 $(PY) scripts/$$s.py >/dev/null; \
+		MPLCONFIGDIR=$(SCRATCH)/mplconfig M0_OUT_DIR=$(SCRATCH) M0_VERIFY=1 \
+			$(PY) scripts/$$s.py >/dev/null; \
 		for f in $$s.png $${s}_series.csv; do \
 			a=$$(sha256sum figures/$$f | cut -d' ' -f1); \
 			b=$$(sha256sum $(SCRATCH)/$$f | cut -d' ' -f1); \
@@ -31,10 +33,10 @@ verify-figures:
 	done
 
 verify-provenance:
-	@python3 scripts/verify_provenance.py
+	@$(PY) scripts/verify_provenance.py
 
 verify-herencia:
-	@python3 scripts/verify_herencia.py
+	@$(PY) scripts/verify_herencia.py
 
 audit:
 	@bad=$$(git ls-files | git check-ignore --no-index --stdin 2>/dev/null); \
@@ -44,10 +46,12 @@ audit:
 	@$(MAKE) --no-print-directory verify-figures
 	@$(MAKE) --no-print-directory verify-provenance
 	@$(MAKE) --no-print-directory verify-herencia
+	@$(MAKE) --no-print-directory test
 	@echo "audit: OK"
 
 env-manifest:
 	@./venv/bin/pip freeze > env/pip-freeze.lock && echo "env/pip-freeze.lock updated"
 
 test:
-	@echo "test: no test suite yet — nothing to run"
+	@mkdir -p $(SCRATCH)/mplconfig
+	@MPLCONFIGDIR=$(SCRATCH)/mplconfig $(PY) scripts/test_m0_semantics.py

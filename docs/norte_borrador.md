@@ -11,8 +11,9 @@
 > **no** el horizonte global.
 
 Este norte es B1 elevado a pregunta maximal y con claim grammar limpio. Primer
-teorema/experimento: separación de `M` vía `N ~ Poisson(ρ·V(M))` — exactamente el H1/M1 ya
-congelado — contrastado con OP-1.2 §5 (`nachocausal/docs/plan_operativo_15_julio_2026.md:241`).
+teorema/experimento propuesto: separación de `M` vía `N ~ Poisson(ρ·V(M))` — candidato para
+H1/M1 y pendiente del freeze M0 — contrastado con OP-1.2 §5
+(`nachocausal/docs/plan_operativo_15_julio_2026.md:241`).
 
 **No reincide en el paquete abandonado.** Respeta los tres límites probados del predecesor:
 
@@ -24,17 +25,16 @@ congelado — contrastado con OP-1.2 §5 (`nachocausal/docs/plan_operativo_15_ju
 ## Contexto bibliográfico
 
 - **El lema continuo-probabilístico más cercano:** Mathias Braun, *Spacetime reconstruction
-  by order and number*, arXiv:2507.01907. **Verificado en sesión** (fetch del abstract,
-  2026-07-30): demuestra que las matrices de adyacencia aleatorias inducidas por las
-  relaciones cronológicas y muestras i.i.d. de dos espaciotiempos **coinciden en ley si y
-  solo si los espaciotiempos son suavemente isométricos**; formaliza probabilísticamente el
-  paradigma "order + number = geometry" y confirma una versión débil de la conjetura de
-  Bombelli / Hauptvermutung. Publicación en revista **verificada en sesión** (2026-07-30,
+  by order and number*, arXiv:2507.01907. **Alcance verificado sobre el PDF local:** para dos
+  espaciotiempos globalmente hiperbólicos de igual volumen finito positivo, la hipótesis usa,
+  para cada tamaño `k`, igualdad en ley de las matrices **indexadas** de adyacencia
+  cronológica; bajo las hipótesis del teorema obtiene isometría suave. El paso a posets no
+  etiquetados, cocientados por permutaciones, no se toma aquí como teorema. Publicación en
+  revista **verificada en sesión** (2026-07-30,
   portada del PDF aportado por el PI, open access): *Class. Quantum Grav.* **43** 045015
   (2026); copia en `~/nachocausal/biblioteca/Braun_2026_CQG_43_045015_spacetime_reconstruction_order_number.pdf`.
-  **Delimitación:** es reconstrucción
-  continua a partir de muestras (igualdad en ley ⟺ isometría), **no** identificación
-  paramétrica finita de `(M, posición)` con tasas en una familia Schwarzschild.
+  **Delimitación:** no da tasa finita, cota TV/minimax ni identificación paramétrica de
+  `(M, posición)` en una familia Schwarzschild.
 - **El hueco frente a la literatura EXTERNA (verificación del PI, 2026-07-30; consistente
   con la nota interna `nachocausal/biblioteca/Novedad bibliografica PW4.md`):** no aparece en
   la literatura abierta un resultado que resuelva o refute la **identificabilidad estadística
@@ -72,10 +72,10 @@ grammar (para no contaminar el paper de límites del predecesor):
 
 1. **Canal explícito:** poset no etiquetado + cardinalidad `N`, densidad ρ conocida
    (Poisson). `CHANNEL = order+number`, `RHO_STATUS = KNOWN_FIXED_CONSTANT`.
-2. **Familia:** Schwarzschild 3+1, parche de forma fija (o familia de formas controlada),
-   parámetro `(M, posición)`.
-3. **Target:** identificabilidad de `(M, posición)` con tasa `~1/√n`; el horizonte `r = 2M`
-   es **objeto derivado, no primitivo**.
+2. **Familia:** Schwarzschild 3+1, parche de forma controlada, con la traslación de Killing
+   cocientada; parámetro físico candidato `(M,[posición]_boost)`.
+3. **Target:** identificabilidad de `(M,[posición]_boost)` con tasa `~1/√n`; el horizonte
+   `r = 2M` es **objeto derivado, no primitivo**.
 4. **Separación estricta del paper de límites order-only:** este norte no reabre
    localizadores de horizonte order-only ni reinterpreta C1–C6 como no-go.
 
