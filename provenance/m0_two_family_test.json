@@ -2,7 +2,7 @@
   "backend": "Agg",
   "channel": "order+number",
   "deterministic": true,
-  "dirty": true,
+  "dirty": false,
   "figures": [
     {
       "path": "figures/m0_two_family_test.png",
@@ -11,7 +11,7 @@
       "sha256": "ec387e260374a4681d5fb4913a3d1c45778ccc4e6c639c6e5cf544e0c1f2381d"
     }
   ],
-  "git_commit": "5f7a9063617f0864d598d18d09a365bd1e964a9e",
+  "git_commit": "96fedff332f11bfac05e5c86d806e764657d269c",
   "interpreter": "/usr/bin/python3.12",
   "matplotlib": "3.10.8",
   "milestone": "M0",
@@ -57,5 +57,5 @@
   "rng_spec": null,
   "seed_band": null,
   "terminal_token": null,
-  "utc": "2026-07-30T15:44:34.651109+00:00"
+  "utc": "2026-07-30T15:46:09.804444+00:00"
 }

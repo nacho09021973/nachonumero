@@ -2,16 +2,16 @@
   "figures/m0_kruskal_uv_disambiguation.png": {
     "dirty_at_generation": true,
     "generator": "scripts/m0_kruskal_uv_disambiguation.py:1",
-    "git_commit_at_generation": "5f7a9063617f0864d598d18d09a365bd1e964a9e",
+    "git_commit_at_generation": "96fedff332f11bfac05e5c86d806e764657d269c",
     "label": "ILLUSTRATION_NOT_EVIDENCE",
     "series": "figures/m0_kruskal_uv_disambiguation_series.csv",
     "sha256_csv": "1a8299633c38160fbd99fa3fddc757f9cea839282e0ae4bcc0a584db4c8ad455",
     "sha256_png": "16528f8a265c64e236f22e4f0b5248117cde78085626a536844d3ebdb0b0418c"
   },
   "figures/m0_two_family_test.png": {
-    "dirty_at_generation": true,
+    "dirty_at_generation": false,
     "generator": "scripts/m0_two_family_test.py",
-    "git_commit_at_generation": "5f7a9063617f0864d598d18d09a365bd1e964a9e",
+    "git_commit_at_generation": "96fedff332f11bfac05e5c86d806e764657d269c",
     "label": "ILLUSTRATION_NOT_EVIDENCE",
     "series": "figures/m0_two_family_test_series.csv",
     "sha256_csv": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
