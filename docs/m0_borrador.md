@@ -179,6 +179,56 @@ precondiciones demostradas), o se mantiene `ILLUSTRATION_NOT_EVIDENCE` como blan
 esta lectura de robustez queda documentada en prosa (como aquí) en vez de en el rótulo de la
 figura. Cualquiera de las dos es defendible; la elección no es del chair.
 
+### 4c-ter. `Q_{M,F}`: el protocolo decide tanto como la hipótesis física (revisión del PI, 2026-07-30)
+
+Segunda lectura del PI, esta vez sobre la figura original de §4 (`m0_two_family_test.png`),
+que precisa y refuerza por qué el propio charter (`contrato_fundacional.md` §3/M0) exige
+congelar la familia antes de tocar H1:
+
+> En el panel izquierdo, ambas masas producen `N ~ Pois(20)` — la cardinalidad no contiene
+> información sobre `M`. En el derecho, al fijar una caja cuyo volumen escala como `M²`,
+> `λ(1.5) ≈ 2.25·λ(1)`, y la masa se distingue casi trivialmente contando elementos. No hace
+> falta ninguna relación de orden: es una señal de volumen introducida por la elección de la
+> familia, suponiendo conocida `ρ`. Por eso congelar la familia en M0 está plenamente
+> justificado. La ley observada realmente es `Q_{M,F}`, donde `F` especifica la región y el
+> protocolo; `H1: M=1` frente a `M=1.5` no define por sí sola el experimento. Si `F` se elige
+> después de ver los resultados, puede fabricarse un terminal favorable o desfavorable.
+
+Esta es, por un camino estadístico independiente, la misma conclusión de disciplina que ya
+forzó el `BLOCK` de acta 002 (`NO_POST_HOC_TUNING`: "family selection by which terminal it
+produces" — falsificador, acta 002 §5) — el PI la deriva aquí de la propia figura, no de la
+disciplina procesal, lo que la hace una segunda confirmación independiente.
+
+**Cautela añadida, matemáticamente exacta (desigualdad de procesamiento de datos para TV):**
+`N` es función medible de la observación completa, así que `TV(canal completo) ≥ TV(N)`
+**siempre** — pero esta desigualdad es informativa en una dirección y vacía en la otra:
+
+- **Panel derecho:** `TV(N) ≥ 0.932` (cota de Bhattacharyya) `⇒ TV(order+number) ≥ 0.932`
+  **también** — la cota se transmite al canal completo. Esto sí es una conclusión sobre H1.
+- **Panel izquierdo:** `TV(N) = 0` exacto `⇒ TV(order+number) ≥ 0`, la desigualdad trivial —
+  **no permite concluir nada** sobre el canal completo. El orden **podría todavía** separar
+  las masas en esa misma familia: Prop. 3.4 (`manuscript_limits_draft.md:517-523`) no prueba
+  ceguera de orden en el rectángulo EF fijo, solo dice que falla la diferenciabilidad en
+  media cuadrática y que existe un suelo débil de dos puntos `~1/n` cuya alcanzabilidad por
+  el canal de poset **sigue abierta**. Confundir "la marginal de N no ve nada" con "el canal
+  completo no ve nada" sería precisamente el tipo de sobre-reclamación que `NO_RECONSTRUCTION_CLAIM`
+  y la regla 5 (sin lenguaje de novedad antes de auditar) existen para prevenir.
+
+**Rótulos corregidos en consecuencia** (`scripts/m0_two_family_test.py`, regenerado,
+`figures/m0_two_family_test_series.csv` sha256 sin cambio —
+`2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300`, confirmando que solo
+cambió la presentación): panel izquierdo ahora lee explícitamente "sin conclusión sobre el
+canal completo"; panel derecho hace explícita la transitividad
+`TV(N) ≥ 0.932 ⇒ TV(order+number) ≥ 0.932`; el pie de figura nombra la desigualdad de
+procesamiento de datos y cita Prop. 3.4 para la alcanzabilidad abierta del orden.
+
+**Sobre la etiqueta `ILLUSTRATION_NOT_EVIDENCE` de esta figura (distinto de la propuesta de
+§4c-bis para la figura de desambiguación):** el PI la considera **correctamente puesta aquí**
+— "como resultado físico positivo, la figura no demuestra gran cosa; el panel derecho es
+esencialmente un contador de volumen. Como diagnóstico metodológico, sí es muy valiosa."
+No hay propuesta de cambio de etiqueta para este artefacto; queda `ILLUSTRATION_NOT_EVIDENCE`
+sin discusión pendiente.
+
 ### 4d. F_B — familia candidata para H2/posición, propuesta pero NO definida por acta
 
 Dos roles de la sesión M0 (matemático, físico) propusieron **independientemente** una familia

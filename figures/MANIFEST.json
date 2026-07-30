@@ -9,12 +9,12 @@
     "sha256_png": "16528f8a265c64e236f22e4f0b5248117cde78085626a536844d3ebdb0b0418c"
   },
   "figures/m0_two_family_test.png": {
-    "dirty_at_generation": false,
+    "dirty_at_generation": true,
     "generator": "scripts/m0_two_family_test.py",
-    "git_commit_at_generation": "96fedff332f11bfac05e5c86d806e764657d269c",
+    "git_commit_at_generation": "5c42f0088d2bce0113e72f810067970123c30c42",
     "label": "ILLUSTRATION_NOT_EVIDENCE",
     "series": "figures/m0_two_family_test_series.csv",
     "sha256_csv": "2ec3075cbc2e301e680a34205889a17b6d36f7c5f9d822f49051bdb49d6f4300",
-    "sha256_png": "ec387e260374a4681d5fb4913a3d1c45778ccc4e6c639c6e5cf544e0c1f2381d"
+    "sha256_png": "b916f328777e5524d9a16bd0af7f28ee39567735526515387cbf3ddb39d04cfe"
   }
 }
