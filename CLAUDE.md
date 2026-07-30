@@ -24,6 +24,14 @@ item 2). See `README.md` and `docs/herencia_nachocausal.md`.
 
 ## New rules specific to this channel
 
+- **Mandatory visualization (PI-imposed, 2026-07-30):** every result — proof
+  illustration, numerical exploration, or (post-gate) validation — ships with a
+  committed plot of what was actually computed. Numbers alone can say anything;
+  a graphical representation shows immediately whether the work means something
+  or is nonsense. A result without its figure is not reportable. Lesson learned
+  in nachocausal: the program's emptiness only became visible when the PI
+  finally plotted the outputs.
+
 - **Channel hygiene:** never mix `fixed_n` and `order+number` statements. Every
   theorem, script, and claim declares its channel explicitly
   (`CHANNEL = fixed_n | order+number`). A result proved in one channel is never

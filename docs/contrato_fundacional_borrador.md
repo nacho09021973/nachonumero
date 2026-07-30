@@ -102,6 +102,14 @@ M3_GO_BENCHMARK | M3_NO_GO_THEORY_ONLY | M3_BLOCKED
 4. Toda cifra publicada es salida literal de un script determinista comprometido.
 5. Prioridad bibliográfica: se audita por teorema; sin lenguaje de novedad
    absoluta antes de auditoría.
+6. **Visualización obligatoria (impuesta por el PI, 2026-07-30, no sujeta a
+   voto del comité):** todo resultado — ilustración de prueba, exploración
+   numérica o validación post-compuerta — se entrega con su gráfica
+   comprometida en el repo, generada por el mismo script determinista que
+   produce los números. Un resultado sin figura no es reportable. Racional:
+   los números pueden decir lo que quieran; en una representación gráfica se
+   ve exactamente si hay algo o si no tiene sentido (lección terminal de
+   nachocausal, donde el vacío del programa solo se hizo visible al graficar).
 
 ## 5. Qué NO es este programa
 
